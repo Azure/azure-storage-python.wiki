@@ -66,8 +66,8 @@ password = <yourpassword>
 
 To upload to the test server:
 ```
-c:\python34\scripts\twine upload -r test dist\<filename>.zip
-c:\python34\scripts\twine upload -r test dist\wheelhouse\<filename>.whl
+c:\python34\scripts\twine upload -r test dist\*.zip
+c:\python34\scripts\twine upload -r test dist\wheelhouse\*.whl
 ```
 
 Make sure you already have the dependencies installed, as they may not be found on the test server.
