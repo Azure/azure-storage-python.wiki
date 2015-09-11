@@ -42,10 +42,11 @@ To build:
 ```
 c:\python34\python setup.py sdist
 cd dist
+c:\python27\python -m pip wheel --no-index --no-deps <filename>.zip
 c:\python34\python -m pip wheel --no-index --no-deps <filename>.zip
 ```
 
-This will create the source distribution file in the `/dist` folder and the wheel file in the `/dist/wheelhouse` folder.
+This will create the source distribution file in the `/dist` folder and the wheel files for Python 2.x and 3.x in the `/dist/wheelhouse` folder.
 
 If you get an general error when creating the wheel, make sure that your `setup.py` files don't have a Unicode BOM.
 
