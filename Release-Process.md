@@ -4,7 +4,7 @@ Update the version in the following files.
 
 ```
 /setup.py
-/azure/storage/constants.py
+/azure/storage/_constants.py
 ```
 
 The documentation configuration has two strings for version and release
@@ -12,31 +12,39 @@ The documentation configuration has two strings for version and release
 /doc/conf.py
 ```
 
+The change logs/
+```
+/ChangeLog.md
+/BreakingChanges.md
+```
+
 ## Tests
 
-The test recordings include the version number in the User-Agent header of each request. You may be able to find/replace those, or you may have to create new recordings.
+* Make new recordings. The test recordings include the version number in the User-Agent header of each request as well as the service version in the x-ms-version header. Make sure to run the tests under Python 3.x when recording as there are some issues in 2.x.
+* Run the tests in Playback mode after recording to make sure the recording succeeded.
+* Run the tests using Python 2.x in RunLiveNoRecord mode to verify the library is backwards compatible.
 
-In any case, make sure that the tests succeed in playback mode after you've incremented the version.
+## GitHub Release
+
+* Do a pull request from dev to master.
+* Create a new [release](https://github.com/Azure/azure-storage-python/releases), set the contents to the change log entry for the new version.
 
 ## Docs
 
-### ReadTheDocs
-- Trigger rebuild of readthedocs.org.  This should happen as part of a push, but if not you can post using the below:
-```
-curl -X POST http://azure-storage.readthedocs.org
-```
-
 ### Azure Documentation
 
-[http://azure.microsoft.com/en-us/develop/python/](http://azure.microsoft.com/en-us/develop/python/)
+Update the [Python samples](https://azure.microsoft.com/en-us/documentation/samples/?platform=python&service=storage) and the [Azure.com Python articles](https://github.com/Azure/azure-content/tree/master/articles/storage), if necessary.
 
-## Releases
+### ReadTheDocs
+* Trigger rebuild of readthedocs.org.  This should happen as part of a push, but if not you can go to [ReadTheDocs](http://azure-storage.readthedocs.org) and trigger a build manually.
 
-[https://github.com/Azure/azure-storage-python/releases](https://github.com/Azure/azure-storage-python/releases)
+* ReadTheDocs is currently having build issues for our code. So, as a stop-gap, we're publishing to GitHub.io. To publish the docs to GitHub.io:
+ 1. Build the docs using doc/BuildDocs.bat. Copy the output from the doc/_build/html folder to elsewhere.
+ 2. In your local copy of the public repo, switch to the gh-pages branch and make sure it is up to date with the public repo.
+ 3. Paste the contents of the html folder into the gh-pages branch.
+ 4. Commit the changes and do a pull request to the public repo. After a couple minutes, the updates should appear on GitHub.io.
 
-- Create a new release, set the contents to the change log entry for the new version.
-
-## Build
+## Pip Release
 
 To build:
 ```
@@ -50,19 +58,9 @@ This will create the source distribution file in the `/dist` folder and the whee
 
 If you get an general error when creating the wheel, make sure that your `setup.py` files don't have a Unicode BOM.
 
-## Python Package Index
+### Python Package Index
 
 Once you've uploaded to PyPI, there's no way to overwrite the package. In case of problems, you'll need to increment the version number. To make sure everything works fine, upload and then test installing from the test server first.
-
-
-### Pip Cache
-
-Beware of the pip cache!  If you see a message like this while testing installation of the package you've uploaded to pip:
-```
-Using cached azure_storage-0.20.0-py2.py3-none-any.whl
-```
-
-Then delete the %localappdata%/pip folder and test again.
 
 ### Test server
 
@@ -81,17 +79,57 @@ c:\python34\scripts\twine upload -r test dist\*.zip
 c:\python34\scripts\twine upload -r test dist\wheelhouse\*.whl
 ```
 
-Make sure you already have the dependencies installed, as they may not be found on the test server.
+Make sure you already have the dependencies installed, as they may not be found on the test server. To install from the test server:
+```
+pip install azure-storage -i https://testpypi.python.org/pypi --no-deps
+```
+
+#### Pip Cache
+
+Beware of the pip cache!  If you see a message like this while testing installation of the package you've uploaded to pip:
+```
+Using cached azure_storage-0.20.0-py2.py3-none-any.whl
+```
+
+Then delete the %localappdata%/pip folder and test again.
+
+### Test Locally
+
+Test locally using both Python 2 and Python 3. The virtual environments should help you localize problems.
+
+#### Python 3 virtual environment
+```
+mkdir py3test
+cd py3test
+py -3.4 -m venv env
+env\scripts\activate
+<Test library here>
+deactivate
+```
+
+#### Python 2 virtual environment
+```
+mkdir py2test
+cd py2test
+py -2.7 -m virtualenv venv
+.\venv\Scripts\activate
+<Test library here>
+exit()
+```
+
+#### Validate the library
 ```
 pip install azure-common
 pip install python-dateutil
 pip install requests
-pip install futures (needed on python 2.x only)
-
-```
-To install from the test server:
-```
 pip install azure-storage -i https://testpypi.python.org/pypi --no-deps
+
+(env) C:\Projects\Temp\storage0203test>python
+Python 3.4.1 (v3.4.1:c0e311e010fc, May 18 2014, 10:45:13) [MSC v.1600 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import azure.storage
+>>> azure.storage.__version__
+<verify the version is correct>
 ```
 
 ### Production
