@@ -64,8 +64,8 @@ Once you've uploaded to PyPI, there's no way to overwrite the package. In case o
 
 ### Pypi Setup
 
-- Create an account on the [test server](https://testpypi.python.org/pypi).
 - Create an account on the [production server](https://pypi.python.org/pypi).
+- Create an account on the [test server](https://testpypi.python.org/pypi) with the same username/password.
 - Get write permission for Pypi test & prod environments from one of the azure-storage python owners.
 - Create a .pypirc file:
 ```
