@@ -62,9 +62,11 @@ If you get an general error when creating the wheel, make sure that your `setup.
 
 Once you've uploaded to PyPI, there's no way to overwrite the package. In case of problems, you'll need to increment the version number. To make sure everything works fine, upload and then test installing from the test server first.
 
-### Test server
+### Pypi Setup
 
-- Create an account for the [test server](https://testpypi.python.org/pypi)
+- Create an account on the [test server](https://testpypi.python.org/pypi).
+- Create an account on the [production server](https://pypi.python.org/pypi).
+- Get write permission for Pypi test & prod environments from one of the azure-storage python owners.
 - Create a .pypirc file:
 ```
 [distutils]
@@ -83,10 +85,17 @@ username=<yourusername>
 password=<yourpassword>
 ```
 
-To upload to the test server:
+### Test server
+
+To upload to the test server run:
 ```
 c:\python34\scripts\twine upload -r test dist\*.zip
 c:\python34\scripts\twine upload -r test dist\wheelhouse\*.whl
+```
+
+If you don't have twine, run:
+```
+pip install twine
 ```
 
 Make sure you already have the dependencies installed, as they may not be found on the test server. To install from the test server:
