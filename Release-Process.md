@@ -122,7 +122,7 @@ mkdir py3test
 cd py3test
 py -3.4 -m venv env
 env\scripts\activate
-<Test library here>
+<Validate the library>
 deactivate
 ```
 
@@ -132,7 +132,7 @@ mkdir py2test
 cd py2test
 py -2.7 -m virtualenv venv
 .\venv\Scripts\activate
-<Test library here>
+<Validate the library>
 exit()
 ```
 
@@ -153,7 +153,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 ### Production
 
-To upload to production:
+To upload the library to production server run:
 ```
 c:\python34\scripts\twine upload dist\*.zip
 c:\python34\scripts\twine upload dist\wheelhouse\*.whl
