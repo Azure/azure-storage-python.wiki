@@ -80,7 +80,7 @@ username=<yourusername>
 password=<yourpassword>
 
 [test]
-repository = https://testpypi.python.org/pypi
+repository=https://testpypi.python.org/pypi
 username=<yourusername>
 password=<yourpassword>
 ```
