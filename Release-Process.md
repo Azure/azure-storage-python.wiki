@@ -46,7 +46,7 @@ Update the [Python samples](https://azure.microsoft.com/en-us/documentation/samp
 
 ## Pip Release
 
-To build run the following commands from the base azure-storage-python folder:
+Run the following commands to build from the base azure-storage-python folder:
 ```
 c:\python34\python setup.py sdist
 cd dist
