@@ -87,13 +87,13 @@ password=<yourpassword>
 
 ### Test server
 
-To upload to the test server run:
+To upload the library to the test server run:
 ```
 c:\python34\scripts\twine upload -r test dist\*.zip
 c:\python34\scripts\twine upload -r test dist\wheelhouse\*.whl
 ```
 
-If you don't have twine, run:
+Note: If you don't have twine, run:
 ```
 pip install twine
 ```
