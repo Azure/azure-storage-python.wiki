@@ -65,12 +65,22 @@ Once you've uploaded to PyPI, there's no way to overwrite the package. In case o
 ### Test server
 
 - Create an account for the [test server](https://testpypi.python.org/pypi)
-- Update .pypirc:
+- Create a .pypirc file:
 ```
+[distutils]
+index-servers =
+  pypi
+  test
+
+[pypi]
+repository=https://pypi.python.org/pypi
+username=<yourusername>
+password=<yourpassword>
+
 [test]
 repository = https://testpypi.python.org/pypi
-username = <yourusername>
-password = <yourpassword>
+username=<yourusername>
+password=<yourpassword>
 ```
 
 To upload to the test server:
