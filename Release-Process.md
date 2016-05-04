@@ -133,7 +133,7 @@ cd py2test
 py -2.7 -m virtualenv venv
 .\venv\Scripts\activate
 <Validate the library>
-exit()
+deactivate
 ```
 
 #### Validate the library
@@ -149,6 +149,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> import azure.storage
 >>> azure.storage.__version__
 <verify the version is correct>
+>>> exit()
 ```
 
 ### Production
