@@ -19,6 +19,7 @@ The change logs/
 ```
 
 ## Tests
+Test modes are configured in tests/settings_real.py
 
 * Make new recordings. The test recordings include the version number in the User-Agent header of each request as well as the service version in the x-ms-version header. Make sure to run the tests under Python 3.x when recording as there are some issues in 2.x.
 * Run the tests in Playback mode after recording to make sure the recording succeeded.
