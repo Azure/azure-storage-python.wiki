@@ -90,18 +90,18 @@ password=<yourpassword>
 
 To upload the library to the test server run:
 ```
-c:\python34\scripts\twine upload -r test dist\*.zip
-c:\python34\scripts\twine upload -r test dist\wheelhouse\*.whl
+>c:\python34\scripts\twine upload -r test dist\*.zip
+>c:\python34\scripts\twine upload -r test dist\wheelhouse\*.whl
 ```
 
 Note: If you don't have twine, run:
 ```
-pip install twine
+>pip install twine
 ```
 
 Make sure you already have the dependencies installed, as they may not be found on the test server. To install from the test server:
 ```
-pip install azure-storage -i https://testpypi.python.org/pypi --no-deps
+>pip install azure-storage -i https://testpypi.python.org/pypi --no-deps
 ```
 
 #### Pip Cache
@@ -119,30 +119,30 @@ Test locally using both Python 2 and Python 3. The virtual environments should h
 
 #### Python 3 virtual environment
 ```
-mkdir py3test
-cd py3test
-py -3.4 -m venv env
-env\scripts\activate
+>mkdir py3test
+>cd py3test
+>py -3.4 -m venv env
+>env\scripts\activate
 <Validate the library>
-deactivate
+>deactivate
 ```
 
 #### Python 2 virtual environment
 ```
-mkdir py2test
-cd py2test
-py -2.7 -m virtualenv venv
-.\venv\Scripts\activate
+>mkdir py2test
+>cd py2test
+>py -2.7 -m virtualenv venv
+>.\venv\Scripts\activate
 <Validate the library>
-deactivate
+>deactivate
 ```
 
 #### Validate the library
 ```
-pip install azure-common
-pip install python-dateutil
-pip install requests
-pip install azure-storage -i https://testpypi.python.org/pypi --no-deps
+>pip install azure-common
+>pip install python-dateutil
+>pip install requests
+>pip install azure-storage -i https://testpypi.python.org/pypi --no-deps
 
 (env) C:\Projects\Temp\storage0203test>python
 Python 3.4.1 (v3.4.1:c0e311e010fc, May 18 2014, 10:45:13) [MSC v.1600 64 bit (AMD64)] on win32
@@ -157,13 +157,13 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 To upload the library to production server run:
 ```
-c:\python34\scripts\twine upload dist\*.zip
-c:\python34\scripts\twine upload dist\wheelhouse\*.whl
+>c:\python34\scripts\twine upload dist\*.zip
+>c:\python34\scripts\twine upload dist\wheelhouse\*.whl
 ```
 
 To install from production:
 ```
-pip install azure-storage
+>pip install azure-storage
 ```
 
 ## Azure Bundle
