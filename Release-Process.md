@@ -57,7 +57,7 @@ Run the following commands to build from the base azure-storage-python folder:
 
 This will create the source distribution file in the `/dist` folder and the wheel files for Python 2.x and 3.x in the `/dist/wheelhouse` folder.
 
-If you get an general error when creating the wheel, make sure that your `setup.py` files don't have a Unicode BOM and then re-run the setup.py file.
+If you get an general error when creating the wheel, make sure that your `setup.py` files don't have a Unicode BOM and then re-run the original setup.py file.
 
 ### Python Package Index
 
@@ -68,7 +68,7 @@ Once you've uploaded to PyPI, there's no way to overwrite the package. In case o
 - Create an account on the [production server](https://pypi.python.org/pypi).
 - Create an account on the [test server](https://testpypi.python.org/pypi) with the same username/password.
 - Get added as a project owner for azure-storage for both prod & test environments.
-- Create a .pypirc file:
+- Create a .pypirc file in your home directory:
 ```
 [distutils]
 index-servers =
