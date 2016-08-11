@@ -123,7 +123,7 @@ Test locally using both Python 2 and Python 3. The virtual environments should h
 >cd py3test
 >py -3.4 -m venv env
 >env\scripts\activate
-<Validate the library>
+<Validate the library. See below.>
 >deactivate
 ```
 
@@ -133,7 +133,7 @@ Test locally using both Python 2 and Python 3. The virtual environments should h
 >cd py2test
 >py -2.7 -m virtualenv venv
 >.\venv\Scripts\activate
-<Validate the library>
+<Validate the library. See below.>
 >deactivate
 ```
 
