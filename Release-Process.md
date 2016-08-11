@@ -57,7 +57,7 @@ Run the following commands to build from the base azure-storage-python folder:
 
 This will create the source distribution file in the `/dist` folder and the wheel files for Python 2.x and 3.x in the `/dist/wheelhouse` folder.
 
-If you get an general error when creating the wheel, make sure that your `setup.py` files don't have a Unicode BOM.
+If you get an general error when creating the wheel, make sure that your `setup.py` files don't have a Unicode BOM and then re-run the setup.py file.
 
 ### Python Package Index
 
