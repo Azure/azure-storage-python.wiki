@@ -142,6 +142,7 @@ Test locally using both Python 2 and Python 3. The virtual environments should h
 >pip install azure-common
 >pip install python-dateutil
 >pip install requests
+>pip install cryptography
 >pip install azure-storage -i https://testpypi.python.org/pypi --no-deps
 
 (env) C:\Projects\Temp\storage0203test>python
