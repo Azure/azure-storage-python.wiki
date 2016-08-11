@@ -41,7 +41,7 @@ Update the [Python samples](https://azure.microsoft.com/en-us/documentation/samp
 
 * ReadTheDocs is currently having build issues for our code. So, as a stop-gap, we're publishing to GitHub.io. To publish the docs to GitHub.io:
  1. Build the docs using doc/BuildDocs.bat. Copy the output from the doc/_build/html folder to elsewhere.
- 2. In your local copy of the public repo, switch to the gh-pages branch and make sure it is up to date with the public repo.
+ 2. In your local copy of the public repo, switch to the gh-pages branch and make sure it is up to date with the public repo. If you're updating docs for the first time, ensure that your local gh-pages branch correctly tracks the remote gh-pages branch and does not mistakenly contain the history of the dev branch.
  3. Paste the contents of the html folder into the gh-pages branch.
  4. Commit the changes and do a pull request to the public repo. After a couple minutes, the updates should appear on GitHub.io.
 
