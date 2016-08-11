@@ -49,10 +49,10 @@ Update the [Python samples](https://azure.microsoft.com/en-us/documentation/samp
 
 Run the following commands to build from the base azure-storage-python folder:
 ```
-c:\python34\python setup.py sdist
-cd dist
-c:\python27\python -m pip wheel --no-index --no-deps <filename>.zip
-c:\python34\python -m pip wheel --no-index --no-deps <filename>.zip
+>c:\python34\python setup.py sdist
+>cd dist
+>c:\python27\python -m pip wheel --no-index --no-deps <filename>.zip
+>c:\python34\python -m pip wheel --no-index --no-deps <filename>.zip
 ```
 
 This will create the source distribution file in the `/dist` folder and the wheel files for Python 2.x and 3.x in the `/dist/wheelhouse` folder.
