@@ -37,7 +37,7 @@ Test modes are configured in tests/settings_real.py
 Update the [Python samples](https://azure.microsoft.com/en-us/documentation/samples/?platform=python&service=storage) and the [Azure.com Python articles](https://github.com/Azure/azure-content/tree/master/articles/storage), if necessary.
 
 ### ReadTheDocs
-* Trigger rebuild of readthedocs.org.  This should happen as part of a push, but if not you can go to [ReadTheDocs](http://azure-storage.readthedocs.org) and trigger a build manually.
+* Trigger rebuild of readthedocs.org.  This should happen as part of a push, but if not you can go to [ReadTheDocs](https://readthedocs.org/projects/azure-storage/) and trigger a build manually.
 
 * ReadTheDocs is currently having build issues for our code. So, as a stop-gap, we're publishing to GitHub.io. To publish the docs to GitHub.io:
  1. Build the docs using doc/BuildDocs.bat. Copy the output from the doc/_build/html folder to elsewhere.
@@ -49,19 +49,17 @@ Update the [Python samples](https://azure.microsoft.com/en-us/documentation/samp
 
 Run the following commands to build from the base azure-storage-python folder:
 ```
->c:\python34\python setup.py sdist
->cd dist
->c:\python27\python -m pip wheel --no-index --no-deps <filename>.zip
->c:\python34\python -m pip wheel --no-index --no-deps <filename>.zip
+>python3 setup.py sdist
+>python3 setup.py bdist_wheel
 ```
 
-This will create the source distribution file in the `/dist` folder and the wheel files for Python 2.x and 3.x in the `/dist/wheelhouse` folder.
+This will create the source distribution file (.tar.gz) in the `/dist` folder and the universal wheel file (.whl) that works for both Python 2.x and 3.x.
 
 If you get an general error when creating the wheel, make sure that your `setup.py` files don't have a Unicode BOM and then re-run the original setup.py file.
 
 ### Python Package Index
 
-Once you've uploaded to PyPI, there's no way to overwrite the package. In case of problems, you'll need to increment the version number. To make sure everything works fine, upload and then test installing from the test server first.
+Once you've uploaded to PyPI, there's no way to overwrite the package. In case of problems, you'll need to increment the version number. To make sure everything works fine, first test locally, then upload and test installing from the test server, before finally upload and test from the production server.
 
 ### Pypi Setup
 
@@ -90,20 +88,14 @@ password=<yourpassword>
 
 To upload the library to the test server run:
 ```
->c:\python34\scripts\twine upload -r test dist\*.zip
->c:\python34\scripts\twine upload -r test dist\wheelhouse\*.whl
+>twine upload -r test dist\*.tar.gz
+>twine upload -r test dist\*.whl
 ```
 
 Note: If you don't have twine, run:
 ```
->pip install twine
+>pip3 install twine
 ```
-
-Make sure you already have the dependencies installed, as they may not be found on the test server. To install from the test server:
-```
->pip install azure-storage -i https://testpypi.python.org/pypi --no-deps
-```
-
 #### Pip Cache
 
 Beware of the pip cache!  If you see a message like this while testing installation of the package you've uploaded to pip:
@@ -115,51 +107,46 @@ Then delete the %localappdata%/pip folder and test again.
 
 ### Test Locally
 
-Test locally using both Python 2 and Python 3. The virtual environments should help you localize problems.
+Test locally using both Python 2 and Python 3. The virtual environments should help you localize problems. Basically venv creates a directory where all the packages could be installed. The directory also contains different python and pip version. See below for an example.
 
-#### Python 3 virtual environment
+#### Python virtual environment
 ```
 >mkdir py3test
 >cd py3test
->py -3.4 -m venv env
->env\scripts\activate
+>python3 -m venv .
 <Validate the library. See below.>
->deactivate
-```
-
-#### Python 2 virtual environment
-```
->mkdir py2test
->cd py2test
->py -2.7 -m virtualenv venv
->.\venv\Scripts\activate
-<Validate the library. See below.>
->deactivate
 ```
 
 #### Validate the library
 ```
->pip install azure-common
->pip install python-dateutil
->pip install requests
->pip install cryptography
->pip install azure-storage -i https://testpypi.python.org/pypi --no-deps
+>bin/pip3.6 install azure-common
+>bin/pip3.6 install python-dateutil
+>bin/pip3.6 install requests
+>bin/pip3.6 install cryptography
+>bin/pip3.6 install azure-storage -i https://testpypi.python.org/pypi --no-deps
 
-(env) C:\Projects\Temp\storage0203test>python
-Python 3.4.1 (v3.4.1:c0e311e010fc, May 18 2014, 10:45:13) [MSC v.1600 64 bit (AMD64)] on win32
+$ bin/python3
+Python 3.6.1 (v3.6.1:69c0db5050, Mar 21 2017, 01:21:04)
+[GCC 4.2.1 (Apple Inc. build 5666) (dot 3)] on darwin
 Type "help", "copyright", "credits" or "license" for more information.
->>> import azure.storage
->>> azure.storage.__version__
-<verify the version is correct>
->>> exit()
+>>>import azure.storage
+>>>account = azure.storage.CloudStorageAccount("accountName", "accountKey")
+>>> bs = account.create_block_blob_service()
+>>> bs.create_container("testy")
+True
+>>> bs.delete_container("testy")
+True
+>>> print("This is the version " + azure.storage.__version__)
+This is the version 0.34.3
+>>>
 ```
 
 ### Production
 
 To upload the library to production server run:
 ```
->c:\python34\scripts\twine upload dist\*.zip
->c:\python34\scripts\twine upload dist\wheelhouse\*.whl
+>twine upload dist\*.tar.gz
+>twine upload dist\*.whl
 ```
 
 To install from production:
