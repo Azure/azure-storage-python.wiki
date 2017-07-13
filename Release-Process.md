@@ -74,12 +74,11 @@ index-servers =
   test
 
 [pypi]
-repository=https://pypi.python.org/pypi
 username=<yourusername>
 password=<yourpassword>
 
 [test]
-repository=https://testpypi.python.org/pypi
+repository=https://test.pypi.org/legacy/
 username=<yourusername>
 password=<yourpassword>
 ```
@@ -88,8 +87,8 @@ password=<yourpassword>
 
 To upload the library to the test server run:
 ```
->twine upload -r test dist\*.tar.gz
->twine upload -r test dist\*.whl
+>twine upload -r test dist/*.tar.gz
+>twine upload -r test dist/*.whl
 ```
 
 Note: If you don't have twine, run:
@@ -132,7 +131,7 @@ Python 2:
 >bin/pip3.6 install python-dateutil
 >bin/pip3.6 install requests
 >bin/pip3.6 install cryptography
->bin/pip3.6 install azure-storage -i https://testpypi.python.org/pypi --no-deps
+>bin/pip3.6 install azure-storage -i https://test.pypi.org/legacy/ --no-deps
 
 $ bin/python3
 Python 3.6.1 (v3.6.1:69c0db5050, Mar 21 2017, 01:21:04)
