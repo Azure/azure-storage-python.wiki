@@ -110,10 +110,19 @@ Then delete the %localappdata%/pip folder and test again.
 Test locally using both Python 2 and Python 3. The virtual environments should help you localize problems. Basically venv creates a directory where all the packages could be installed. The directory also contains different python and pip versions. In the virtual environment, you can install from a local file, from the test server, or real server. See below for an example.
 
 #### Python virtual environment
+
+Python 3:
 ```
 >mkdir py3test
 >cd py3test
 >python3 -m venv .
+<Validate the library. See below.>
+```
+
+Python 2:
+```
+>virtualenv py2test
+>cd py2test
 <Validate the library. See below.>
 ```
 
