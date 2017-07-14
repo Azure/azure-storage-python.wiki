@@ -153,8 +153,8 @@ This is the version 0.34.3
 
 To upload the library to production server run:
 ```
->twine upload dist\*.tar.gz
->twine upload dist\*.whl
+>twine upload dist/*.tar.gz
+>twine upload dist/*.whl
 ```
 
 To install from production:
