@@ -131,7 +131,7 @@ Python 2:
 >bin/pip3.6 install python-dateutil
 >bin/pip3.6 install requests
 >bin/pip3.6 install cryptography
->bin/pip3.6 install azure-storage -i https://test.pypi.org/legacy/ --no-deps
+>bin/pip3.6 install azure-storage -i https://testpypi.python.org/pypi --no-deps
 
 $ bin/python3
 Python 3.6.1 (v3.6.1:69c0db5050, Mar 21 2017, 01:21:04)
