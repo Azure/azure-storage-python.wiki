@@ -112,28 +112,23 @@ Test locally using both Python 2 and Python 3. The virtual environments should h
 
 Python 3:
 ```
->mkdir py3test
->cd py3test
->python3 -m venv .
+>python3 -m venv py3test
 <Validate the library. See below.>
 ```
 
 Python 2:
 ```
 >virtualenv py2test
->cd py2test
 <Validate the library. See below.>
 ```
 
 #### Validate the library
 ```
->bin/pip3.6 install azure-common
->bin/pip3.6 install python-dateutil
->bin/pip3.6 install requests
->bin/pip3.6 install cryptography
->bin/pip3.6 install azure-storage -i https://testpypi.python.org/pypi --no-deps
+>source py3test/bin/activate
+>pip install -r requirements.txt
+>pip install azure-storage -i https://testpypi.python.org/pypi --no-deps
 
-$ bin/python3
+$ python
 Python 3.6.1 (v3.6.1:69c0db5050, Mar 21 2017, 01:21:04)
 [GCC 4.2.1 (Apple Inc. build 5666) (dot 3)] on darwin
 Type "help", "copyright", "credits" or "license" for more information.
@@ -147,6 +142,9 @@ True
 >>> print("This is the version " + azure.storage.__version__)
 This is the version 0.34.3
 >>>
+
+ctrl-d
+>deactivate
 ```
 
 ### Production
