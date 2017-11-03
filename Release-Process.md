@@ -1,15 +1,10 @@
 ## Code changes
 
-Update the version in the following files.
+Update the version in the following files for the packages that are being released.
 
 ```
 /setup.py
 /azure/storage/_constants.py
-```
-
-The documentation configuration has two strings for version and release
-```
-/doc/conf.py
 ```
 
 The change logs/
@@ -18,12 +13,16 @@ The change logs/
 /BreakingChanges.md
 ```
 
+The documentation configuration has two strings for version and release
+```
+/doc/conf.py
+```
+
 ## Tests
 Test modes are configured in tests/settings_real.py
 
-* Go to the tests/recordings folder and delete the old recordings. Make new recordings by setting the test mode to 'Record'. The test recordings include the version number in the User-Agent header of each request as well as the service version in the x-ms-version header. Make sure to run the tests under Python 3.x when recording as there are some issues in 2.x.
-* Run the tests in Playback mode after recording to make sure the recording succeeded.
-* Run the tests using Python 2.x in RunLiveNoRecord mode to verify the library is backwards compatible.
+* Go to the tests/recordings folder and delete the old recordings. Make new recordings by setting the test mode to 'Record'. The test recordings include the version number in the User-Agent header of each request as well as the service version in the x-ms-version header. 
+* Run the tests in Playback mode after recording to make sure the recording succeeded. For faster validation, submit a PR to the repo and let Travis run the recordings in all languages.
 
 ## GitHub Release
 
@@ -39,7 +38,7 @@ Update the [Python samples](https://azure.microsoft.com/en-us/documentation/samp
 ### ReadTheDocs
 * Trigger rebuild of readthedocs.org.  This should happen as part of a push, but if not you can go to [ReadTheDocs](https://readthedocs.org/projects/azure-storage/) and trigger a build manually.
 
-* ReadTheDocs is currently having build issues for our code. So, as a stop-gap, we're publishing to GitHub.io. To publish the docs to GitHub.io:
+* Instructions for GitHub.io. We don't do this anymore. To publish the docs to GitHub.io:
  1. Build the docs using doc/BuildDocs.bat. Copy the output from the doc/_build/html folder to elsewhere.
  2. In your local copy of the public repo, switch to the gh-pages branch and make sure it is up to date with the public repo. If you're updating docs for the first time, ensure that your local gh-pages branch correctly tracks the remote gh-pages branch and does not mistakenly contain the history of the dev branch.
  3. Paste the contents of the html folder into the gh-pages branch.
@@ -47,13 +46,12 @@ Update the [Python samples](https://azure.microsoft.com/en-us/documentation/samp
 
 ## Pip Release
 
-Run the following commands to build from the base azure-storage-python folder:
+Run the following command to build all the packages:
 ```
->python3 setup.py sdist
->python3 setup.py bdist_wheel
+>python build_packages.py all
 ```
 
-This will create the source distribution file (.tar.gz) in the `/dist` folder and the universal wheel file (.whl) that works for both Python 2.x and 3.x.
+This will create the source distribution files (.tar.gz) in the `/dist` folder and the universal wheel files (.whl) that works for both Python 2.x and 3.x.
 
 If you get an general error when creating the wheel, make sure that your `setup.py` files don't have a Unicode BOM and then re-run the original setup.py file.
 
@@ -65,7 +63,7 @@ Once you've uploaded to PyPI, there's no way to overwrite the package. In case o
 
 - Create an account on the [production server](https://pypi.python.org/pypi).
 - Create an account on the [test server](https://testpypi.python.org/pypi) with the same username/password.
-- Get added as a project owner for azure-storage for both prod & test environments.
+- Get added as a project owner for azure-storage-* for both prod & test environments.
 - Create a .pypirc file in your home directory:
 ```
 [distutils]
@@ -126,20 +124,21 @@ Python 2:
 ```
 >source py3test/bin/activate
 >pip install -r requirements.txt
->pip install azure-storage -i https://testpypi.python.org/pypi --no-deps
+>pip install azure-storage-blob -i https://testpypi.python.org/pypi --no-deps
+# repeat for azure-storage-table and azure-storage-queue
 
 $ python
 Python 3.6.1 (v3.6.1:69c0db5050, Mar 21 2017, 01:21:04)
 [GCC 4.2.1 (Apple Inc. build 5666) (dot 3)] on darwin
 Type "help", "copyright", "credits" or "license" for more information.
->>>import azure.storage
->>>account = azure.storage.CloudStorageAccount("accountName", "accountKey")
+>>>import azure.storage.common
+>>>account = azure.storage..common.CloudStorageAccount("accountName", "accountKey")
 >>> bs = account.create_block_blob_service()
 >>> bs.create_container("testy")
 True
 >>> bs.delete_container("testy")
 True
->>> print("This is the version " + azure.storage.__version__)
+>>> print("This is the version " + azure.storage.common.__version__)
 This is the version 0.34.3
 >>>
 
