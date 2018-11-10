@@ -161,7 +161,10 @@ To install from production:
 
 To save time, use the script tool_validate_packages.py to validate release contents:
 ```
+python3 tool_validate_packages.py --python-version=2 --run-tests=true --create-package=false --environment prod
 
+# view instructions
+python3 tool_validate_package.py --help
 ```
 
 ## Azure Bundle
