@@ -3,19 +3,19 @@
 Update the version in the following files for the packages that are being released.
 
 ```
-/setup.py
-/azure/storage/_constants.py
+setup.py
+_constants.py
 ```
 
 The change logs/
 ```
-/ChangeLog.md
-/BreakingChanges.md
+ChangeLog.md
+BreakingChanges.md
 ```
 
 The documentation configuration has two strings for version and release
 ```
-/doc/conf.py
+doc/conf.py
 ```
 
 ## Tests
@@ -48,7 +48,7 @@ Update the [Python samples](https://azure.microsoft.com/en-us/documentation/samp
 
 Run the following command to build all the packages:
 ```
->python build_packages.py all
+>python tool_build_packages.py all
 ```
 
 This will create the source distribution files (.tar.gz) in the `/dist` folder and the universal wheel files (.whl) that works for both Python 2.x and 3.x.
@@ -156,7 +156,12 @@ To upload the library to production server run:
 
 To install from production:
 ```
->pip install azure-storage
+>pip install azure-storage-blob
+```
+
+To save time, use the script tool_validate_packages.py to validate release contents:
+```
+
 ```
 
 ## Azure Bundle
